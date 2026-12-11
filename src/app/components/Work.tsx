@@ -117,9 +117,17 @@ function UnavailableMessage({ message }: { message?: string }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
       <Construction size={24} />
-      <p className="max-w-[24ch] text-[1.05rem] font-medium leading-snug">
-        {message ?? "This case study isn't public yet — check back soon."}
-      </p>
+      {message ? (
+        <p className="max-w-[24ch] text-[1.05rem] font-medium leading-snug">{message}</p>
+      ) : (
+        <>
+          <p className="text-[1.05rem] font-semibold leading-snug">Currently under maintenance</p>
+          <p className="max-w-[32ch] text-sm leading-snug">
+            I'm making a few updates to my portfolio. Check back soon for a refreshed experience
+            and new work.
+          </p>
+        </>
+      )}
     </div>
   );
 }

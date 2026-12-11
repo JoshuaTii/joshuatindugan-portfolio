@@ -15,7 +15,10 @@ import { ddot } from "./case-studies/ddot";
 import { momNTotSpot } from "./case-studies/mom-n-tot-spot";
 import { photography } from "./case-studies/photography";
 
-export const projects: Project[] = [
+// Set to false to reopen every case study after the portfolio refresh.
+const MAINTENANCE_MODE = true;
+
+const allProjects: Project[] = [
   sage,
   sageEditorial,
   ddot,
@@ -24,3 +27,7 @@ export const projects: Project[] = [
   intuition,
   photography,
 ];
+
+export const projects: Project[] = MAINTENANCE_MODE
+  ? allProjects.map((p) => ({ ...p, unavailable: true, unavailableMessage: undefined }))
+  : allProjects;
